@@ -4,6 +4,12 @@
 *.MAP
 *.LST
 
+# Unignored utils
+!TASM.EXE
+!TLINK.EXE
+!COMMAND.COM
+!EDIT.COM
+
 # TASM
 *.CRF
 
