@@ -1,0 +1,24 @@
+# Build outputs
+*.OBJ
+*.EXE
+*.MAP
+*.LST
+
+# TASM
+*.CRF
+
+# Backups
+*.BAK
+*.~*
+*.swp
+
+# Temporary files
+*.TMP
+*.tmp
+
+# DOSBox
+dosbox*.conf
+
+# Windows
+Thumbs.db
+Desktop.ini

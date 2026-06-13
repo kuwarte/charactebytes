@@ -1,0 +1,86 @@
+CharacteBytes
+
+CharacteBytes is a VGA graphics project written in x86 Assembly Language
+using Turbo Assembler (TASM) and Turbo Linker (TLINK).
+
+The project demonstrates low-level graphics programming under DOS by
+rendering pixel-art characters directly in VGA Mode 13h (320x200, 256 colors).
+All artwork is generated from grid-based pixel data and custom color palettes
+defined within the assembly source code.
+
+Features
+
+- VGA Mode 13h graphics
+- Custom color palettes
+- Grid-based pixel rendering
+- Direct video memory access
+- Pure x86 Assembly implementation
+- DOSBox compatible
+
+Project Files
+
+IMAGE1.ASM
+    First pixel-art character scene.
+
+IMAGE2.ASM
+    Second pixel-art character scene.
+
+Requirements
+
+- DOSBox or DOSBox-X
+- Turbo Assembler (TASM)
+- Turbo Linker (TLINK)
+
+Building
+
+For IMAGE1:
+
+    TASM IMAGE1.ASM
+    TLINK IMAGE1.OBJ
+
+For IMAGE2:
+
+    TASM IMAGE2.ASM
+    TLINK IMAGE2.OBJ
+
+Running
+
+    IMAGE1
+
+or
+
+    IMAGE2
+
+The program switches to VGA Mode 13h and displays the generated artwork.
+
+DOSBox Example
+
+    mount c c:\8086
+    c:
+
+Technical Overview
+
+CharacteBytes uses:
+
+- VGA Mode 13h (320x200, 256 colors)
+- Indexed color palettes
+- Grid-to-pixel rendering techniques
+- Direct access to video memory at A000h
+- Assembly procedures for drawing and rendering
+
+Screenshots
+
+    screenshots/
+    ├── image1.png
+    └── image2.png
+
+Team
+
+    OffsetZero
+
+Description
+
+CharacteBytes is a graphics programming project showcasing pixel-art
+rendering techniques using x86 Assembly Language and VGA graphics
+under DOS. The project demonstrates direct hardware-level graphics
+programming through custom palettes, pixel grids, and Mode 13h rendering.

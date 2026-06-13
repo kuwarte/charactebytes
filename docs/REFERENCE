@@ -1,0 +1,83 @@
+; ============================================================
+; REFERENCE: INTERRUPTS + PORT I/O USED IN THIS PROGRAM
+; ============================================================
+
+; BIOS VIDEO INTERRUPTS (INT 10h)
+
+; INT 10h / AH = 00h, AL = 13h
+; Set VGA Mode 13h
+; - 320x200 resolution
+; - 256 colors
+; - Linear framebuffer at A000h
+
+    MOV AH, 00h
+    MOV AL, 13h
+    INT 10h
+
+
+; INT 10h / AH = 00h, AL = 03h
+; Restore text mode (80x25 color text mode)
+
+    MOV AH, 00h
+    MOV AL, 03h
+    INT 10h
+
+
+; DOS INTERRUPTS (INT 21h)
+
+; INT 21h / AH = 07h
+; Wait for single key press (no echo)
+
+    MOV AH, 07h
+    INT 21h
+
+
+; INT 21h / AH = 4Ch
+; Terminate program and return to DOS
+
+    MOV AH, 4Ch
+    INT 21h
+
+
+; VGA DAC PORT I/O (NOT INTERRUPTS)
+
+; Port 3C8h - Palette index select
+; Used to choose starting palette entry
+
+    MOV DX, 03C8h
+    MOV AL, 0
+    OUT DX, AL
+
+
+; Port 3C9h - Palette RGB data stream
+; Each color = 3 bytes (R, G, B), range 0–63
+
+    MOV DX, 03C9h
+    OUT DX, AL     ; repeated for R, G, B values
+
+
+; VGA FRAMEBUFFER (DIRECT MEMORY ACCESS)
+
+; Segment A000h - VGA Mode 13h framebuffer
+
+    MOV AX, 0A000h
+    MOV ES, AX
+
+
+; FAST MEMORY FILL (SCREEN CLEAR)
+
+; REP STOSB clears 320x200 framebuffer (64000 bytes)
+
+    XOR DI, DI
+    MOV CX, 64000
+    MOV AL, 00h
+    REP STOSB
+
+
+; SUMMARY
+
+; INT 10h  -> video mode control (set/restore graphics)
+; INT 21h  -> keyboard input + program exit
+; OUT 3C8h -> palette index select
+; OUT 3C9h -> palette RGB upload
+; A000h    -> VGA framebuffer memory writes
